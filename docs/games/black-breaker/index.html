@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BlackBreaker | 伊丹 裕哉 ポートフォリオ</title>
+  <meta name="description" content="Rust + macroquad を WebAssembly にビルドしたブロック崩しゲーム BlackBreaker のブラウザ版です。">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <a class="back-link" href="../../index.html#learning">← ポートフォリオに戻る</a>
+      <h1 class="title">BlackBreaker — ブロック崩し（Rust / WebAssembly）</h1>
+      <a class="repo-link" href="https://github.com/gurgurdokan-sudo/BlackBreaker" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+    </header>
+
+    <main class="stage">
+      <canvas id="glcanvas" tabindex="1"></canvas>
+
+      <div id="setup-notice" class="notice" role="status" aria-live="polite">
+        <div class="notice-card">
+          <h2>WebAssembly ファイルが未配置です</h2>
+          <ol class="notice-list">
+          </ol>
+          <div class="notice-actions">
+            <a class="btn-gold" href="https://github.com/gurgurdokan-sudo/BlackBreaker" target="_blank" rel="noopener noreferrer">GitHub リポジトリを開く ↗</a>
+            <a class="btn-sub" href="../../index.html#learning">一覧に戻る</a>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+<script>
+    const WASM_FILE = "black_breaker.wasm";
+    const JS_BUNDLE = "mq_js_bundle.js";
+
+    const baseUrl = new URL("./", window.location.href);
+    const wasmUrl = new URL(WASM_FILE, baseUrl).toString();
+    const localBundleUrl = new URL(JS_BUNDLE, baseUrl).toString();
+    const fallbackBundleUrl = "https://not-fl3.github.io/miniquad-samples/mq_js_bundle.js";
+
+    function showNotice() {
+      const notice = document.getElementById("setup-notice");
+      if (notice) notice.classList.add("is-visible");
+    }
+
+    /** @param {string} url */
+    async function exists(url) {
+      try {
+        const res = await fetch(url, { method: "HEAD" });
+        return res.ok;
+      } catch (_err) {
+        return false;
+      }
+    }
+
+    async function boot() {
+      const hasWasm = await exists(wasmUrl);
+      if (!hasWasm) {
+        showNotice();
+        return;
+      }
+
+      const bundleUrl = (await exists(localBundleUrl))
+        ? localBundleUrl
+        : fallbackBundleUrl;
+
+      const script = document.createElement("script");
+      script.src = bundleUrl;
+      script.onload = function () {
+        if (typeof window.load === "function") {
+          window.load(wasmUrl);
+        } else {
+          showNotice();
+        }
+      };
+      script.onerror = showNotice;
+      document.body.appendChild(script);
+    }
+
+    boot();
+  </script>
+
+</body>
+</html>

@@ -361,7 +361,7 @@ function setupMarker() {
         }
       });
     },
-    { rootMargin: "-48px 0px" }
+    { rootMargin: "-300px 0px" }
   );
 
   markers.forEach(function (el) {
