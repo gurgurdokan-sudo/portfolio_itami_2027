@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>伊丹 裕哉 [ITAMI YUYA] | ポートフォリオ</title>
+  <meta name="description" content="QA出身のWebエンジニア伊丹裕哉のポートフォリオ。Django / Prefect の基幹システム連携、母の介護施設向けシステム開発、Rust・React・AWSの自己学習をまとめています。">
+  <meta property="og:title" content="伊丹 裕哉 [ITAMI YUYA] | ポートフォリオ">
+  <meta property="og:description" content="職業訓練校を経てエンジニアになり、実務と個人開発で学んだことをまとめたポートフォリオです。">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://gurgurdokan-sudo.github.io/portfolio_itami_2027/">
+  <meta property="og:image" content="https://gurgurdokan-sudo.github.io/portfolio_itami_2027/img/pc.jpg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <!-- 背景: 旧版からそのまま継承 -->
+  <div class="background-svg" aria-hidden="true">
+    <svg width="100%" height="100%" viewBox="0 0 400 400" preserveAspectRatio="none">
+      <defs>
+        <pattern id="syntaxPattern" x="0" y="0" width="200" height="100" patternUnits="userSpaceOnUse">
+          <text x="0" y="10">ITAMITAMITMI</text>
+        </pattern>
+      </defs>
+      <rect class="stripe-background" x="0" y="0" width="100%" height="100%" fill="url(#syntaxPattern)"></rect>
+    </svg>
+  </div>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <h1>伊丹 裕哉 <span class="name-en">[ITAMI YUYA]</span></h1>
+      <p class="catch">QA出身のWebエンジニア。Django / Prefect の基幹システム連携と、介護現場のためのシステム開発。</p>
+      <p class="lead">このサイトは、職業訓練校を経てエンジニアになり、実務と個人開発で学んだことをまとめたポートフォリオです。</p>
+    </div>
+    <nav class="site-nav" aria-label="ページ内メニュー">
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list">メニュー</button>
+      <ul id="nav-list" class="nav-list">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#project">Project</a></li>
+        <li><a href="#learning">Learning</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#history">History</a></li>
+        <li><a href="#archive">Archive</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section id="about" class="card">
+      <h2>About</h2>
+      <img class="profile-img" src="img/itami.png" alt="伊丹裕哉の写真">
+      <p>これまで約3年間、QAエンジニアとして品質保証や管理業務に携わってきました。金融系のWEBサイトやBtoB向けのECサイト、自動車の搭載端末など、いろんな業界・製品に関わる中で、第三者検証を担当してきました。<span class="js-marker">テスト設計から実施、ログ解析、影響度の分析、報告フォーマットの整備</span>まで、幅広く対応してきた経験があります。</p>
+      <p>アジャイル開発の現場では、機能追加による影響範囲を考慮したテストケースの設計や、仕様の抜け漏れを防ぐためのQA視点でのフィードバックなど、開発チームとの連携を意識して動いていました。また、ExcelやVBAを使って業務効率化ツールを作ったり、仕様書の更新・整備を進めたりと、自分から改善提案をすることも大切にしてきました。</p>
+      <p>ただ、検証業務の中で不具合を起票する際に、<span class="js-marker">根本的な原因や仕組みを深く理解できていないことにもどかしさ</span>を感じていました。もともとコーディングには興味があったこともあり、もっと技術的な理解を深めたいと思い、職業訓練校に通うことを決意。今ではJava Bronzeを取得するまでになりました。</p>
+      <p>2026年2月に株式会社メタヴィーブへ入社し、常駐先で基幹システムの連携基盤に関わっています。最初は検証から入り、コードを読んで仕組みを理解し、<span class="js-marker">修正にも関わる</span>ようになりました。並行して、母の介護施設で実際に使うシステムを、学習を兼ねて開発しています。</p>
+      <p>これまでの品質保証の経験と、実務・個人開発で伸ばしている技術力を掛け合わせて、<span class="js-marker">貢献できるエンジニアを目指しています。</span></p>
+    </section>
+
+    <section id="work" class="card">
+      <h2>Work</h2>
+      <p class="section-lead">常駐先での業務（2026年2月〜）</p>
+      <h3>製造業向け基幹システムの連携基盤</h3>
+      <ul>
+        <li>業務管理・生産管理・販売管理・請求など、異なるパッケージ同士をDB連携させる基盤。Django と Prefect（ワークフロー）で日次・定期のデータ連携が動いている。</li>
+        <li>検証（テスト・ログ確認）から入り、既存コードの横断調査と資料化を経て、修正にも関与している。</li>
+        <li>複数箇所に散らばった分類判定ロジックを横断調査し、一覧化して食い違いを整理した。</li>
+        <li>原価・単価の系統（暫定原価・標準単価・実際原価）について、投入経路と参照先をコードから追って整理した。</li>
+      </ul>
+      <p>QA時代の「影響範囲を考えて検証する」視点を、コードを読む側でも使っています。</p>
+    </section>
+
+    <section id="project" class="card">
+      <h2>Project</h2>
+      <p class="section-lead">学習を兼ねた個人開発（実際に現場で使用中）</p>
+      <h3>通所介護「民の家」向け サービス提供票・請求システム</h3>
+      <ul>
+        <li>母の介護施設で使うシステムを Django で開発。サービス提供票の作成、請求計算、国保連CSVの作成、利用者負担請求、マスタ管理を段階的に実装。</li>
+        <li>Slack での担当通知・日報催促・日報登録（Block Kit モーダル）など、現場の運用に合わせた仕組みを実装。</li>
+        <li>施設紹介ページに React を組み込み、公開APIから「施設の様子」を表示。</li>
+        <li>AWS（EC2 1台・S3）で実験運用し、コストを抑えた構成を意識している。</li>
+      </ul>
+      <p class="link-row">
+        <a href="https://taminoie.com/" target="_blank" rel="noopener">民の家 公式サイト</a>
+        <a href="https://github.com/gurgurdokan-sudo/service_django_create" target="_blank" rel="noopener">GitHub: service_django_create</a>
+      </p>
+    </section>
+
+    <section id="learning" class="card">
+      <h2>Learning</h2>
+      <p class="section-lead">自己学習</p>
+      <ul>
+        <li><strong>Rust</strong>: 学習中。学習リポジトリ
+          <a href="https://github.com/gurgurdokan-sudo/BlackBreaker" target="_blank" rel="noopener">BlackBreaker</a> /
+          <a href="https://github.com/gurgurdokan-sudo/count10game" target="_blank" rel="noopener">count10game</a>
+        </li>
+        <li><strong>React</strong>: 介護ソフトの施設紹介ページへの組み込みで使用。</li>
+        <li><strong>AWS</strong>: EC2 / S3 / cron / 証明書更新など、個人開発の実験サーバー運用で使用。</li>
+      </ul>
+    </section>
+
+    <section id="skills" class="card">
+      <h2>Skills</h2>
+      <div class="filter-row" role="group" aria-label="スキルの絞り込み">
+        <button type="button" class="filter-btn is-active" data-filter="all">すべて</button>
+        <button type="button" class="filter-btn" data-filter="work">実務</button>
+        <button type="button" class="filter-btn" data-filter="personal">個人開発</button>
+        <button type="button" class="filter-btn" data-filter="learning">学習中</button>
+        <button type="button" class="filter-btn" data-filter="school">訓練校時代</button>
+      </div>
+      <ul id="skill-list" class="skill-list"></ul>
+      <h3>Qualification</h3>
+      <ul class="qualification-list">
+        <li><img src="img/JSTQB_Log.png" alt="JSTQB">JSTQB</li>
+        <li><img src="img/java_bronze.png" alt="Java Bronze">Java Bronze</li>
+        <li><img src="img/ip_log.png" alt="ITパスポート">ITパスポート</li>
+      </ul>
+    </section>
+
+    <section id="history" class="card">
+      <h2>History</h2>
+      <ol id="history-list" class="history-list"></ol>
+    </section>
+
+    <section id="archive" class="card">
+      <h2>Archive</h2>
+      <p>職業訓練校時代に作った旧ポートフォリオです。当時の学習記録としてそのまま残しています。</p>
+      <ul>
+        <li><a href="https://gurgurdokan-sudo.github.io/portfolio_itami/" target="_blank" rel="noopener">旧ポートフォリオ（トップ）</a></li>
+        <li><a href="https://gurgurdokan-sudo.github.io/portfolio_itami/java_sutdy.html" target="_blank" rel="noopener">Java 学習記録</a></li>
+        <li><a href="https://gurgurdokan-sudo.github.io/portfolio_itami/python_sutdy.html" target="_blank" rel="noopener">Python 学習記録</a></li>
+        <li><a href="https://gurgurdokan-sudo.github.io/portfolio_itami/javaServlet_sutdy.html" target="_blank" rel="noopener">Javaサーブレット 学習記録</a></li>
+        <li><a href="https://gurgurdokan-sudo.github.io/portfolio_itami/untiy_sutdy.html" target="_blank" rel="noopener">Unity 学習記録</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year">2027</span> yuya All rights reserved.</p>
+    <a href="https://github.com/gurgurdokan-sudo" target="_blank" rel="noopener">GitHub</a>
+    <a href="#about">topに戻る</a>
+  </footer>
+</body>
+</html>
